@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sign in · Sensor Viewer</title><link rel="stylesheet" href="/css/style.css"></head>
+<body data-account-page="login">
+<main class="page account-page">
+  <div class="language-toggle" role="group" aria-label="Language / Български"><button type="button" data-language="en" lang="en" aria-pressed="true">English</button><button type="button" data-language="bg" lang="bg" aria-pressed="false">Български</button></div>
+  <p class="eyebrow">ARDUINO SENSOR VIEWER</p>
+  <h1 id="auth-title" data-i18n="Sign in">Sign in</h1>
+  <p id="auth-help" data-i18n="Use your account to open the sensor viewer.">Use your account to open the sensor viewer.</p>
+  <form id="login-form" class="account-form">
+    <label id="account-choice" hidden><span data-i18n="School">School</span><select id="login-account" aria-describedby="username-help"></select></label>
+    <label id="username-field"><span data-i18n="Username">Username</span><input name="username" autocomplete="username" maxlength="100" required></label>
+    <p id="username-help" class="username-help" hidden data-i18n="Not in the list? Choose Other user and type your username.">Not in the list? Choose Other user and type your username.</p>
+    <label><span data-i18n="Password">Password</span><input name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+    <label id="setup-school" hidden><span data-i18n="School">School</span><select name="school_id"></select></label>
+    <button id="login-submit" type="submit" data-i18n="Sign in" disabled>Sign in</button>
+  </form>
+  <p id="account-message" role="status" aria-live="polite"></p>
+  <p class="offline-note" data-i18n="Accounts and readings stay on this computer.">Accounts and readings stay on this computer.</p>
+</main>
+<script src="/js/i18n.js"></script>
+<script src="/js/auth.js"></script>
+</body></html>

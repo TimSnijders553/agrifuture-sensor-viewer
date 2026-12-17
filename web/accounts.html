@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Manage accounts · Sensor Viewer</title><link rel="stylesheet" href="/css/style.css"></head>
+<body data-account-page="admin">
+<main class="page">
+  <!-- include: admin-nav.html -->
+  <header class="topbar"><div><h1>Manage accounts</h1></div><a href="/">Back to sensors</a></header>
+  <p id="account-message" role="status" aria-live="polite"></p>
+  <section id="account-editor" class="sensor-card" hidden>
+    <h2 id="edit-title">Edit account</h2>
+    <form id="account-form" class="account-form">
+      <input name="id" type="hidden">
+      <label><span>Username</span><input name="username" maxlength="100" autocomplete="off" required></label>
+      <label><span>School</span><select name="school_id" required></select></label>
+      <label><span>Role</span><select name="role"><option value="user">User</option><option value="admin">Admin</option></select></label>
+      <label><span>Password</span><input name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></label>
+      <p id="password-hint">Use 10 to 128 characters.</p>
+      <div class="account-actions"><button type="submit">Save changes</button><button type="button" id="cancel-edit">Cancel</button></div>
+    </form>
+  </section>
+  <section id="account-list-section" class="account-list"><h2>Accounts</h2><p>Only admins can view or change passwords.</p>
+    <div class="table-scroll"><table><thead><tr><th>ID</th><th>Username</th><th>School</th><th>School ID</th><th>Role</th><th>Password</th><th>Action</th></tr></thead><tbody id="accounts-list"></tbody></table></div>
+  </section>
+</main>
+<script src="/js/auth.js"></script>
+</body></html>

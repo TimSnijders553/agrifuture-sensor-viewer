@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Create account · Sensor Viewer</title><link rel="stylesheet" href="/css/style.css"></head>
+<body data-account-page="create">
+<main class="page">
+  <!-- include: admin-nav.html -->
+  <header class="topbar"><div><h1>Create account</h1></div></header>
+  <p id="account-message" role="status" aria-live="polite"></p>
+  <section class="sensor-card">
+    <h2 id="edit-title">Account details</h2>
+    <form id="account-form" class="account-form">
+      <input name="id" type="hidden">
+      <label><span>Username</span><input name="username" maxlength="100" autocomplete="off" required></label>
+      <label><span>School</span><select name="school_id" required></select></label>
+      <label><span>Role</span><select name="role"><option value="user">User</option><option value="admin">Admin</option></select></label>
+      <label><span>Password</span><input name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></label>
+      <p id="password-hint">Use 10 to 128 characters.</p>
+      <div class="account-actions"><button type="submit">Create account</button><a href="/accounts.html">Manage accounts</a></div>
+    </form>
+  </section>
+</main>
+<script src="/js/auth.js"></script>
+</body></html>

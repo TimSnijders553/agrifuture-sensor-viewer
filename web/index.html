@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>Arduino Sensor Viewer</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard" data-dashboard-view="live">
+  <main class="page">
+    <!-- include: dashboard-nav.html -->
+    <p id="account-message" role="status" aria-live="polite"></p>
+    <header class="topbar">
+      <div>
+        <h1 data-i18n="Your school, in readings.">Your school, in readings.</h1>
+      </div>
+
+    </header>
+
+    <section class="connect-panel" aria-labelledby="connect-title">
+      <div class="connect-copy">      <div class="live-pill" id="live-pill"><span class="live-dot"></span><span id="live-label" data-i18n="Not connected">Not connected</span></div>
+        <h2 id="connect-title" data-i18n="Arduino connection">Arduino connection</h2>
+        <p id="help-text" data-i18n="Plug it into this computer with USB, then choose it below.">Plug it into this computer with USB, then choose it below.</p>
+      </div>
+      <div class="connect-controls">
+        <label class="sr-only" for="port-select" data-i18n="Arduino port">Arduino port</label>
+        <select id="port-select" aria-label="Choose Arduino">
+          <option value="" data-i18n="Looking for your Arduino…">Looking for your Arduino…</option>
+        </select>
+        <label id="baud-control" class="baud-control" for="serial-baud" hidden><span data-i18n="Baud rate">Baud rate</span>
+          <select id="serial-baud" aria-describedby="baud-hint">
+            <option>300</option><option>1200</option><option>2400</option><option>4800</option>
+            <option>9600</option><option>19200</option><option>38400</option><option>57600</option>
+            <option>74880</option><option selected>115200</option><option>230400</option>
+            <option>460800</option><option>921600</option>
+          </select>
+        </label>
+        <button id="rescan-ports" class="secondary-button" type="button" data-i18n="Find Arduino">Find Arduino</button><button id="detect-ports" class="secondary-button" type="button" data-i18n="Auto-detect" hidden>Auto-detect</button><button id="connect-button" class="primary-button" data-i18n="Connect">Connect</button>
+      </div>
+      <p class="notice" id="notice" role="status" aria-live="polite"></p>
+      <div id="raw-preview" class="raw-preview" hidden>
+        <p data-i18n="No sensor values from this port yet. This is what the board sends:">No sensor values from this port yet. This is what the board sends:</p>
+        <pre id="raw-lines"></pre>
+      </div>
+      <p class="notice" id="recording-status" role="status" aria-live="polite"></p>
+      <label class="auto-connect-control"><input id="auto-connect" type="checkbox" checked><span data-i18n="Connect automatically">Connect automatically</span></label>
+    </section>
+
+    <section id="serial-panel" class="serial-panel" aria-labelledby="serial-heading" hidden>
+      <div class="serial-toolbar">
+        <h2 id="serial-heading" data-i18n="Serial monitor">Serial monitor</h2>
+        <div class="serial-actions">
+          <label for="serial-user" data-i18n="View user">View user</label>
+          <select id="serial-user"><option value="" data-i18n="This computer">This computer</option></select>
+          <label><input type="checkbox" id="serial-autoscroll" checked> <span data-i18n="Auto-scroll">Auto-scroll</span></label>
+          <button type="button" id="serial-clear" data-i18n="Clear output">Clear output</button>
+        </div>
+      </div>
+      <p id="serial-status" role="status"></p>
+      <p class="serial-hint" data-i18n="Only boards connected to this computer are available here.">Only boards connected to this computer are available here.</p>
+      <p class="serial-hint" id="baud-hint" data-i18n="Match the baud rate in your sketch. Changing it reconnects the board and may restart it.">Match the baud rate in your sketch. Changing it reconnects the board and may restart it.</p>
+      <pre id="serial-output" tabindex="0" aria-labelledby="serial-heading"></pre>
+      <p class="serial-hint" data-i18n="Shows recent raw USB output, including startup messages and sensor errors. Clearing this view does not delete recorded sensor data.">Shows recent raw USB output, including startup messages and sensor errors. Clearing this view does not delete recorded sensor data.</p>
+    </section>
+
+    <div class="dashboard-tabs" role="tablist" aria-label="Sensor views" data-i18n-aria="Sensor views" data-dashboard-tabs>
+      <button id="live-tab" type="button" role="tab" aria-selected="true" aria-controls="live-panel" tabindex="0" data-view="live" data-i18n="Live readings">Live readings</button>
+      <button id="history-tab" type="button" role="tab" aria-selected="false" aria-controls="history-panel" tabindex="-1" data-view="history" data-i18n="Measurement history">Measurement history</button>
+    </div>
+    <div id="live-panel" class="dashboard-panel" role="tabpanel" aria-labelledby="live-tab" tabindex="0">
+      <div id="live-empty" class="live-empty">
+        <span class="empty-symbol" aria-hidden="true">&#8599;</span><div><h2 data-i18n="No live readings">No live readings</h2><p data-i18n="Connect an Arduino to see live readings.">Connect an Arduino to see live readings.</p></div><button id="open-history" type="button" class="secondary-button" data-i18n="View history">View history</button>
+      </div>
+    <section id="air-section" class="sensor-section" aria-labelledby="air-heading">
+      <div class="section-heading">
+        <div><h2 id="air-heading" data-i18n="Air sensors">Air sensors</h2></div>
+        <span class="section-icon air-icon" aria-hidden="true" data-i18n="AIR">AIR</span>
+      </div>
+      <div class="sensor-grid">
+        <article class="sensor-card" id="air1-card">
+          <div class="card-top"><span class="sensor-name" data-i18n="AIR SENSOR 1">AIR SENSOR 1</span><span class="status-tag" id="air1-status" data-i18n="Sensor offline">Sensor offline</span></div>
+          <div class="reading-row"><span class="reading-label" data-i18n="Temperature">Temperature</span><strong id="air1-temp">—</strong></div>
+          <div class="reading-row"><span class="reading-label" data-i18n="Humidity">Humidity</span><strong id="air1-humidity">—</strong></div>
+        </article>
+        <article class="sensor-card" id="air2-card">
+          <div class="card-top"><span class="sensor-name" data-i18n="AIR SENSOR 2">AIR SENSOR 2</span><span class="status-tag" id="air2-status" data-i18n="Sensor offline">Sensor offline</span></div>
+          <div class="reading-row"><span class="reading-label" data-i18n="Temperature">Temperature</span><strong id="air2-temp">—</strong></div>
+          <div class="reading-row"><span class="reading-label" data-i18n="Humidity">Humidity</span><strong id="air2-humidity">—</strong></div>
+        </article>
+      </div>
+      <p class="difference"><span data-i18n="Difference:">Difference:</span> <strong id="air-diff-temp">—</strong> <span data-i18n="temperature">temperature</span> <span>·</span> <strong id="air-diff-humidity">—</strong> <span data-i18n="humidity">humidity</span></p>
+
+    </section>
+
+    <section id="water-section" class="sensor-section water-section" aria-labelledby="water-heading">
+      <div class="section-heading">
+        <div><h2 id="water-heading" data-i18n="Water sensors">Water sensors</h2></div>
+        <span class="section-icon water-icon" aria-hidden="true" data-i18n="WATER">WATER</span>
+      </div>
+      <div class="sensor-grid">
+        <article class="sensor-card" id="water1-card">
+          <div class="card-top"><span class="sensor-name" data-i18n="WATER SENSOR 1">WATER SENSOR 1</span><span class="status-tag" id="water1-status" data-i18n="Sensor offline">Sensor offline</span></div>
+          <div class="water-reading"><strong id="water1-temp">—</strong></div>
+        </article>
+        <article class="sensor-card" id="water2-card">
+          <div class="card-top"><span class="sensor-name" data-i18n="WATER SENSOR 2">WATER SENSOR 2</span><span class="status-tag" id="water2-status" data-i18n="Sensor offline">Sensor offline</span></div>
+          <div class="water-reading"><strong id="water2-temp">—</strong></div>
+        </article>
+      </div>
+      <p class="difference"><span data-i18n="Difference:">Difference:</span> <strong id="water-diff">—</strong> <span data-i18n="temperature">temperature</span></p>
+
+    </section>
+
+    <!-- Sensors sent as "Name: value unit" lines; filled in by app.js. -->
+    <section id="custom-section" class="sensor-section custom-section" aria-labelledby="custom-heading" hidden>
+      <div class="section-heading">
+        <div><h2 id="custom-heading" data-i18n="Other sensors">Other sensors</h2></div>
+        <span class="section-icon custom-icon" aria-hidden="true" data-i18n="OTHER">OTHER</span>
+      </div>
+      <div id="custom-grid" class="sensor-grid"></div>
+    </section>
+
+
+    </div>
+    <div id="history-panel" class="dashboard-panel" role="tabpanel" aria-labelledby="history-tab" tabindex="0" hidden>
+    <section class="history-toolbar" aria-labelledby="history-heading">
+      <h2 id="history-heading" data-i18n="Measurement history">Measurement history</h2>
+      <div class="history-controls">
+        <label><span data-i18n="Data source">Data source</span><select id="history-source"><option value="recorded" data-i18n="Recorded readings">Recorded readings</option><option value="sample" data-i18n="Sample data">Sample data</option></select></label>
+        <label><span data-i18n="Time range">Time range</span><select id="history-range"><option value="1" data-i18n="Last hour">Last hour</option><option value="6" data-i18n="Last 6 hours">Last 6 hours</option><option value="24" selected data-i18n="Last 24 hours">Last 24 hours</option><option value="168" data-i18n="Last 7 days">Last 7 days</option><option value="all" data-i18n="All time">All time</option><option value="date" data-i18n="Choose a date">Choose a date</option></select></label>
+        <label id="history-date-control" hidden><span data-i18n="Date">Date</span><input id="history-date" type="date" required></label>
+        <button id="history-refresh" type="button" data-i18n="Refresh graphs">Refresh graphs</button>
+      </div>
+      <p id="history-status" role="status" aria-live="polite"></p>
+    </section>
+
+      <section class="history-group sensor-section air-section" aria-labelledby="air-history-heading">
+        <div class="section-heading">
+          <h2 id="air-history-heading" data-i18n="Air sensors">Air sensors</h2>
+          <span class="section-icon air-icon" data-i18n="AIR">AIR</span>
+        </div>
+        <div class="sensor-grid">
+          <div class="sensor-card history-sensor"><div id="air1-graphs" class="sensor-charts"></div></div>
+          <div class="sensor-card history-sensor"><div id="air2-graphs" class="sensor-charts"></div></div>
+        </div>
+        <details class="extra-graphs">
+          <summary data-i18n="Show difference graphs">Show difference graphs</summary>
+          <div id="air-difference-graphs" class="sensor-grid"></div>
+        </details>
+      </section>
+      <section class="history-group sensor-section water-section" aria-labelledby="water-history-heading">
+        <div class="section-heading">
+          <h2 id="water-history-heading" data-i18n="Water sensors">Water sensors</h2>
+          <span class="section-icon water-icon" data-i18n="WATER">WATER</span>
+        </div>
+        <div class="sensor-grid">
+          <div class="sensor-card history-sensor"><div id="water1-graphs" class="sensor-charts"></div></div>
+          <div class="sensor-card history-sensor"><div id="water2-graphs" class="sensor-charts"></div></div>
+        </div>
+        <details class="extra-graphs">
+          <summary data-i18n="Show difference graphs">Show difference graphs</summary>
+          <div id="water-difference-graphs" class="sensor-grid"></div>
+        </details>
+      </section>
+      <section id="custom-history" class="history-group sensor-section custom-section" aria-labelledby="custom-history-heading" hidden>
+        <div class="section-heading">
+          <div><h2 id="custom-history-heading" data-i18n="Other sensors">Other sensors</h2></div>
+          <span class="section-icon custom-icon" data-i18n="OTHER">OTHER</span>
+        </div>
+        <div id="custom-graphs" class="sensor-grid"></div>
+      </section>
+    </div>
+    <footer><span id="updated" data-i18n="Readings update about every 2 seconds.">Readings update about every 2 seconds.</span></footer>
+  </main>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/graphs.js"></script>
+</body>
+</html>
